@@ -1,0 +1,36 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Siswa {
+  id        String   @id @default(cuid())
+  nim       String   @unique
+  nama      String
+  kelas     String
+  createdAt DateTime @default(now())
+  absensi   Absensi[]
+}
+
+model Absensi {
+  id        String @id @default(cuid())
+  siswaId   String
+  siswa     Siswa @relation(fields: [siswaId], references: [id])
+  status    Status @default(HADIR)
+  createdAt DateTime @default(now())
+}
+
+enum Status {
+  HADIR
+  TERLAMBAT
+  ALPHA
+}
