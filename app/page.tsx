@@ -1,65 +1,94 @@
-import Image from "next/image";
+import Link from "next/link"
+import { Scan, Users, BarChart3, ArrowRight } from "lucide-react"
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="min-h-screen bg-[#0a0a0f] text-white flex flex-col items-center justify-center p-6 relative overflow-hidden">
+      <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet"
+      />
+
+      {/* Background glow */}
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-indigo-600/5 blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 left-1/4 w-[300px] h-[300px] rounded-full bg-violet-600/5 blur-[80px] pointer-events-none" />
+
+      {/* Badge */}
+      <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 text-xs text-white/40 mb-8 tracking-widest uppercase">
+        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+        Sistem Absensi Aktif
+      </div>
+
+      {/* Hero */}
+      <div className="text-center mb-14 max-w-sm">
+        <h1
+          className="text-5xl font-bold leading-tight mb-4"
+          style={{ fontFamily: "'DM Serif Display', serif" }}
+        >
+          Absensi
+          <br />
+          <span className="italic text-white/30">Barcode</span>
+        </h1>
+        <p className="text-white/40 text-sm leading-relaxed" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+          Catat kehadiran siswa secara cepat dan akurat menggunakan teknologi scan barcode.
+        </p>
+      </div>
+
+      {/* Nav Cards */}
+      <div className="w-full max-w-sm space-y-3">
+        <Link
+          href="/scan"
+          className="group flex items-center justify-between bg-indigo-600 hover:bg-indigo-500 rounded-2xl px-5 py-4 transition-all duration-200 shadow-xl shadow-indigo-500/20"
+        >
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+              <Scan size={16} />
+            </div>
+            <div>
+              <p className="font-semibold text-sm" style={{ fontFamily: "'DM Sans', sans-serif" }}>Scan Barcode</p>
+              <p className="text-indigo-200/60 text-xs">Catat kehadiran siswa</p>
+            </div>
+          </div>
+          <ArrowRight size={16} className="text-white/50 group-hover:translate-x-0.5 transition-transform" />
+        </Link>
+
+        <Link
+          href="/siswa"
+          className="group flex items-center justify-between bg-white/[0.04] border border-white/10 hover:bg-white/[0.07] hover:border-white/20 rounded-2xl px-5 py-4 transition-all duration-200"
+        >
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
+              <Users size={16} className="text-white/50" />
+            </div>
+            <div>
+              <p className="font-semibold text-sm" style={{ fontFamily: "'DM Sans', sans-serif" }}>Data Siswa</p>
+              <p className="text-white/30 text-xs">Kelola daftar siswa</p>
+            </div>
+          </div>
+          <ArrowRight size={16} className="text-white/20 group-hover:text-white/40 group-hover:translate-x-0.5 transition-all" />
+        </Link>
+
+        <Link
+          href="/dashboard"
+          className="group flex items-center justify-between bg-white/[0.04] border border-white/10 hover:bg-white/[0.07] hover:border-white/20 rounded-2xl px-5 py-4 transition-all duration-200"
+        >
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
+              <BarChart3 size={16} className="text-white/50" />
+            </div>
+            <div>
+              <p className="font-semibold text-sm" style={{ fontFamily: "'DM Sans', sans-serif" }}>Dashboard</p>
+              <p className="text-white/30 text-xs">Rekap & laporan absensi</p>
+            </div>
+          </div>
+          <ArrowRight size={16} className="text-white/20 group-hover:text-white/40 group-hover:translate-x-0.5 transition-all" />
+        </Link>
+      </div>
+
+      {/* Footer */}
+      <p className="text-white/15 text-xs mt-14" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+        Absensi App · {new Date().getFullYear()}
+      </p>
     </div>
-  );
+  )
 }
